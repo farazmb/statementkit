@@ -12,7 +12,7 @@ const related = [
 
 <ToolLanding
   title="Convert Bank Statement PDF to OFX | BankStatementKit"
-  description="Learn about converting PDF bank statements into OFX financial transaction files for compatible accounting and personal finance software."
+  description="Export transactions extracted from a text-based statement PDF as an OFX file. The output uses CAD currency metadata and generic account identifiers; check compatibility before import."
   eyebrow="OPEN FINANCIAL EXCHANGE"
   headline="Convert bank statement PDF to OFX"
   intro="OFX is a financial data format used to exchange account and transaction information between financial institutions and supported finance applications."
@@ -22,7 +22,7 @@ const related = [
     "Identify transaction amounts and debit or credit direction.",
     "Map recognized rows into OFX transaction records.",
     "Provide required account and statement metadata.",
-    "Validate the output against compatible applications."
+    "Use generic account identifiers and CAD currency metadata in the export."
   ]}
   useCases={[
     "Accounting software transaction imports.",
@@ -33,12 +33,12 @@ const related = [
   explanation={[
     "OFX stands for Open Financial Exchange. It is designed for exchanging financial information, including account and transaction data, between supported systems.",
     "Converting PDF statements to OFX requires reliable transaction extraction and correct mapping of dates, amounts, identifiers, and transaction types. Merely changing a PDF or CSV file extension will not create a valid OFX document.",
-    "Upload a PDF and download an OFX transaction file. The generic account identifiers may need to be replaced or configured for your destination application."
+    "Upload a text-based PDF and download an OFX transaction file. The export currently uses CAD currency metadata and generic account identifiers, which may need to be changed or configured for your destination application."
   ]}
   faqs={[
     {
       question: "Can I download an OFX file from this tool now?",
-      answer: "Yes. Upload a statement, review the extracted rows, and select Download OFX. Confirm the receiving application accepts the generic account metadata."
+      answer: "Yes. Upload a text-based statement, review the extracted rows, and select Download OFX. The export uses CAD currency metadata and generic account identifiers, so confirm those suit your receiving application."
     },
     {
       question: "What is OFX used for?",

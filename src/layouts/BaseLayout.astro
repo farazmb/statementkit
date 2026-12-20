@@ -1,3 +1,4 @@
+
 ---
 import "../styles/global.css";
 
@@ -9,7 +10,7 @@ interface Props {
 
 const {
   title = "BankStatementKit — Convert Bank Statements Online",
-  description = "Convert PDF bank statements to Excel and CSV. Extract transactions, organize financial data, and export accounting-ready files with our free online bank statement converter.",
+  description = "Convert PDF bank statements into Excel and CSV online. Extract transactions and organize financial data with BankStatementKit's free browser-based converter.",
   canonical
 } = Astro.props;
 
@@ -22,9 +23,11 @@ function normalizeRoutePath(input: string): string {
 
 const rawCanonical = canonical ?? Astro.url.pathname;
 const normalizedPath = normalizeRoutePath(rawCanonical);
+
 const currentCanonical = Astro.site
   ? new URL(normalizedPath, Astro.site).href
   : undefined;
+
 const socialImage = Astro.site
   ? new URL("/social-preview.svg", Astro.site).href
   : undefined;
@@ -45,19 +48,23 @@ const socialImage = Astro.site
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#f7f8fc" />
 
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     {currentCanonical && <meta property="og:url" content={currentCanonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="BankStatementKit" />
     {socialImage && <meta property="og:image" content={socialImage} />}
+    {socialImage && <meta property="og:image:alt" content="BankStatementKit — Online Bank Statement Converter" />}
 
-    <meta name="twitter:card" content="summary" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
     {currentCanonical && <meta name="twitter:url" content={currentCanonical} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {socialImage && <meta name="twitter:image" content={socialImage} />}
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -76,18 +83,19 @@ const socialImage = Astro.site
   <body>
     <header class="site-header">
       <div class="container nav-wrapper">
-        <a href="/" class="brand" aria-label="BankStatementKit homepage">
+        <a href="/" class="brand" aria-label="StatementKit homepage">
           <span class="brand-icon">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M3 9L12 4L21 9H3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
               <path d="M5 10V18M9 10V18M15 10V18M19 10V18M3 20H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
           </span>
-          <span>BankStatement<span class="brand-accent">Kit</span></span>
+          <span>Statement<span class="brand-accent">Kit</span></span>
         </a>
 
         <nav class="main-nav" id="mainNavigation" aria-label="Main navigation">
           <a href="/#converter">Converter</a>
+
           <details class="nav-dropdown">
             <summary>Tools &amp; formats</summary>
             <div class="nav-menu">
@@ -102,10 +110,13 @@ const socialImage = Astro.site
               <a href="/bank-reconciliation/">Bank reconciliation</a>
             </div>
           </details>
+
           <a href="/#how-it-works">How it works</a>
         </nav>
 
-        <a href="/#converter" class="nav-cta">Convert statement <span>↗</span></a>
+        <a href="/#converter" class="nav-cta">
+          Convert statement <span>↗</span>
+        </a>
 
         <button
           class="mobile-menu"
@@ -128,14 +139,14 @@ const socialImage = Astro.site
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand">
-          <a href="/" class="brand">
+          <a href="/" class="brand" aria-label="StatementKit homepage">
             <span class="brand-icon">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M3 9L12 4L21 9H3Z" stroke="currentColor" stroke-width="1.8"/>
                 <path d="M5 10V18M9 10V18M15 10V18M19 10V18M3 20H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
               </svg>
             </span>
-            <span>BankStatement<span class="brand-accent">Kit</span></span>
+            <span>Statement<span class="brand-accent">Kit</span></span>
           </a>
           <p>Make your financial documents easier to work with.</p>
         </div>
@@ -166,7 +177,7 @@ const socialImage = Astro.site
       </div>
 
       <div class="container footer-bottom">
-        <span>© {new Date().getFullYear()} BankStatementKit</span>
+        <span>© {new Date().getFullYear()} StatementKit</span>
         <span>Your documents are processed in your browser in this version.</span>
       </div>
     </footer>

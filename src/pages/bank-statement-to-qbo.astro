@@ -12,7 +12,7 @@ const related = [
 
 <ToolLanding
   title="Convert Bank Statement PDF to QBO | BankStatementKit"
-  description="Learn how to convert bank statement PDFs into QBO transaction files for supported accounting workflows. Explore statement extraction and export options."
+  description="Export transactions extracted from a text-based bank statement PDF as a QBO-style file. Review entries, set bank and account IDs, and check compatibility before import."
   eyebrow="ACCOUNTING SOFTWARE IMPORT"
   headline="Convert bank statement PDF to QBO"
   intro="QBO is a financial data format commonly used for importing transactions into supported accounting applications. A reliable conversion requires accurate transaction extraction and correct account information."
@@ -32,7 +32,7 @@ const related = [
   ]}
   explanation={[
     "QBO files are commonly associated with financial transaction downloads and accounting imports. Converting a bank statement PDF into QBO requires more than changing the file extension: transaction data must be extracted, mapped, and formatted according to the target application's expectations.",
-    "The browser tool creates a QBO-style OFX file from the rows it extracts. Bank ID and account ID fields can be supplied before export; leave them blank only if the receiving application accepts generic identifiers.",
+    "The browser tool creates a QBO-style OFX file from the rows it extracts. The export currently uses CAD currency metadata. Bank ID and account ID fields can be supplied before export; leave them blank only if the receiving application accepts generic identifiers.",
     "The export is not certified for every bank or accounting product. Inspect the file and test it with your target software before relying on the import."
   ]}
   faqs={[

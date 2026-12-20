@@ -49,37 +49,36 @@ const routeModes: Record<string, string> = {
 const route = Astro.url.pathname.split("/").filter(Boolean)[0] ?? "";
 const canonicalPath = route ? `/${route}/` : "/";
 const toolMode = routeModes[route] ?? "all";
+const featureHeadings: Record<string, string> = {
+  excel: "What the PDF-to-Excel converter extracts",
+  csv: "What the bank statement CSV export contains",
+  qif: "How statement transactions are mapped to QIF",
+  qbo: "How PDF transactions are prepared for QBO",
+  ofx: "How PDF transactions are represented in OFX",
+  tally: "How statement data becomes Tally vouchers",
+  ocr: "How OCR reads scanned bank statement pages",
+  analyzer: "What the analyzer calculates from transactions",
+  reconciliation: "How the bank reconciliation match works"
+};
+const featureHeading = featureHeadings[toolMode] ?? "What this tool is designed to do";
+const canonicalUrl = Astro.site
+  ? new URL(canonicalPath, Astro.site).href
+  : undefined;
 const applicationSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: `BankStatementKit - ${headline}`,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Web",
+  url: canonicalUrl,
   description,
   featureList: features
 };
-const faqSchema = faqs.length
-  ? {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answer
-        }
-      }))
-    }
-  : null;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonicalPath}>
   {status === "available" && (
     <script type="application/ld+json" set:html={JSON.stringify(applicationSchema)} />
-  )}
-  {faqSchema && (
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   )}
 
   <section class="hero">
@@ -108,7 +107,7 @@ const faqSchema = faqs.length
 
   <section class="section">
     <div class="container content-section">
-      <h2>What this tool is designed to do</h2>
+      <h2>{featureHeading}</h2>
       <ul>
         {features.map((feature) => <li>{feature}</li>)}
       </ul>
