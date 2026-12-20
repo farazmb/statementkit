@@ -1,0 +1,165 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StatementTool from "./StatementTool.astro";
+
+interface FAQ {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  status: "available" | "coming";
+  features: string[];
+  useCases: string[];
+  explanation: string[];
+  faqs: FAQ[];
+  related: { label: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  headline,
+  intro,
+  status,
+  features,
+  useCases,
+  explanation,
+  faqs,
+  related
+} = Astro.props;
+
+const routeModes: Record<string, string> = {
+  "bank-statement-to-excel": "excel",
+  "bank-statement-to-csv": "csv",
+  "bank-statement-to-qif": "qif",
+  "bank-statement-to-qbo": "qbo",
+  "bank-statement-to-ofx": "ofx",
+  "bank-statement-to-tally-xml": "tally",
+  "bank-statement-ocr": "ocr",
+  "bank-statement-analyzer": "analyzer",
+  "bank-reconciliation": "reconciliation"
+};
+const route = Astro.url.pathname.split("/").filter(Boolean)[0] ?? "";
+const canonicalPath = route ? `/${route}/` : "/";
+const toolMode = routeModes[route] ?? "all";
+const applicationSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: `BankStatementKit - ${headline}`,
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Web",
+  description,
+  featureList: features
+};
+const faqSchema = faqs.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer
+        }
+      }))
+    }
+  : null;
+---
+
+<BaseLayout title={title} description={description} canonical={canonicalPath}>
+  {status === "available" && (
+    <script type="application/ld+json" set:html={JSON.stringify(applicationSchema)} />
+  )}
+  {faqSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  )}
+
+  <section class="hero">
+    <div class="container hero-grid tool-hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">{eyebrow}</span>
+        <h1>{headline}</h1>
+        <p class="hero-copy">{intro}</p>
+
+        <div class="tool-cta">
+          <span class="free-label">{status === "available" ? "TOOL READY" : "BROWSER TOOL"}</span>
+        </div>
+
+        <div class="hero-points">
+          <span><b class="check">✓</b> Browser-based processing</span>
+          <span><b class="check">✓</b> No account required</span>
+          <span><b class="check">✓</b> Preview before export</span>
+        </div>
+
+        <p class="trust-line">Always review extracted records against your original statement.</p>
+      </div>
+
+      <StatementTool mode={toolMode} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-section">
+      <h2>What this tool is designed to do</h2>
+      <ul>
+        {features.map((feature) => <li>{feature}</li>)}
+      </ul>
+
+      <h2>Who can benefit from this workflow?</h2>
+      <ul>
+        {useCases.map((useCase) => <li>{useCase}</li>)}
+      </ul>
+
+      {explanation.map((paragraph) => <p>{paragraph}</p>)}
+
+      <h2>Related bank statement tools</h2>
+      <div class="tool-grid">
+        {related.map((item) => (
+          <a class="tool-link" href={item.href.endsWith("/") ? item.href : `${item.href}/`}>
+            <span>{item.label}</span>
+            <span>→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">COMMON QUESTIONS</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-panel">
+        <h2>Start with your bank statement PDF</h2>
+        <p>
+          Extract transaction information and download a spreadsheet
+          to review or use in your financial workflow.
+        </p>
+        <a href="#statementTool" class="button-primary">Open this tool ↑</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

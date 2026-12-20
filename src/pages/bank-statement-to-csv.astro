@@ -1,0 +1,57 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to Excel", href: "/bank-statement-to-excel" },
+  { label: "Bank statement to QBO", href: "/bank-statement-to-qbo" },
+  { label: "Bank statement to QIF", href: "/bank-statement-to-qif" },
+  { label: "Bank statement to OFX", href: "/bank-statement-to-ofx" }
+];
+---
+
+<ToolLanding
+  title="Bank Statement to CSV Converter Free | PDF to CSV"
+  description="Convert PDF bank statements to CSV online. Extract possible transaction dates, descriptions and amounts into a simple spreadsheet-compatible file."
+  eyebrow="PDF TO CSV TRANSACTION EXPORT"
+  headline="Convert bank statement PDF to CSV"
+  intro="Extract transaction information from a text-based PDF bank statement and export it as CSV. A simple format for spreadsheets, bookkeeping workflows, and data processing."
+  status="available"
+  features={[
+    "Read selectable text from PDF bank statements.",
+    "Attempt to identify transaction dates, descriptions, and amounts.",
+    "Preview recognized rows before downloading.",
+    "Download a CSV file that can be opened in Excel or Google Sheets.",
+    "Use the resulting data in compatible import and processing workflows."
+  ]}
+  useCases={[
+    "Importing statement rows into spreadsheets.",
+    "Preparing data for database processing.",
+    "Organizing transactions for bookkeeping.",
+    "Analyzing monthly expenses and deposits."
+  ]}
+  explanation={[
+    "CSV stands for comma-separated values. It is a lightweight table format supported by many spreadsheet applications, data tools, and accounting workflows.",
+    "Unlike a formatted Excel workbook, CSV primarily stores tabular values. It is often useful when another application expects a simple data file or when you need to process statement information programmatically.",
+    "The current converter extracts possible transaction rows from text-based PDFs. CSV output does not guarantee that every transaction, date, or amount has been recognized correctly. Verify the extracted data before importing it into financial software."
+  ]}
+  faqs={[
+    {
+      question: "Is the bank statement to CSV converter free?",
+      answer: "Yes. The current tool can extract possible transaction rows from text-based PDFs and download them as CSV without requiring an account."
+    },
+    {
+      question: "Can I open the CSV in Excel?",
+      answer: "Yes. CSV files can be opened by Excel, Google Sheets, and many other spreadsheet applications. Depending on regional settings, you may need to choose the correct delimiter or date interpretation."
+    },
+    {
+      question: "Does CSV preserve the bank statement's original layout?",
+      answer: "No. CSV is a simple table format. It stores extracted values rather than the original PDF formatting."
+    },
+    {
+      question: "Can I import the CSV into accounting software?",
+      answer: "Some applications support CSV imports, but each may require specific column names, date formats, and field mapping. Check the import requirements of your software."
+    }
+  ]}
+  related={related}
+/>

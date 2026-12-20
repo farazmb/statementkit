@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Privacy Policy | BankStatementKit"
+  description="Learn how BankStatementKit handles uploaded bank statement documents, browser processing, analytics, and privacy."
+>
+  <section class="section">
+    <div class="container content-section">
+      <span class="eyebrow">PRIVACY</span>
+      <h1>Privacy Policy</h1>
+
+      <p>Last updated: December 21, 2026</p>
+
+      <h2>Documents and local processing</h2>
+      <p>
+        BankStatementKit is designed to parse selected PDF bank statements
+        locally inside your browser. The converter code does not intentionally
+        upload your PDF contents or extracted transactions to a BankStatementKit
+        processing backend. Text extraction and transaction parsing use PDF.js
+        in your browser session.
+      </p>
+      <p>
+        When OCR runs, it downloads the Tesseract.js worker, recognition
+        engine, and English language data (for example, from jsDelivr when
+        configured). Page rendering and text recognition execute locally in
+        your browser; document pages are not intentionally sent to that OCR
+        service.
+      </p>
+
+      <p>
+        Local processing does not eliminate device, extension, or browser
+        risks. Avoid uploading sensitive financial documents on shared or
+        untrusted devices, and close or reset the tab when finished.
+      </p>
+
+      <h2>Information you provide</h2>
+      <p>
+        If you reach out through an available feedback channel, any details
+        you include may be used to address your question. Do not share bank
+        account numbers, passwords, or raw statement files.
+      </p>
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        BankStatementKit does not intentionally set advertising or analytics
+        cookies in this build. However, hosting and CDN providers may still
+        process standard connection metadata, security controls, or access logs.
+      </p>
+
+      <h2>Third-party services</h2>
+      <p>
+        Your browser may request external assets such as fonts, scripts, or
+        hosting infrastructure. Those providers can observe standard HTTP
+        request metadata when loading those resources.
+      </p>
+
+      <h2>Policy updates</h2>
+      <p>
+        This policy should be updated whenever exports, OCR sources, or
+        hosting infrastructure change so it remains accurate.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy questions, visit our
+        <a href="/contact/">contact page</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

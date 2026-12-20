@@ -1,0 +1,57 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to CSV", href: "/bank-statement-to-csv" },
+  { label: "Bank statement OCR", href: "/bank-statement-ocr" },
+  { label: "Bank statement analyzer", href: "/bank-statement-analyzer" },
+  { label: "Bank reconciliation", href: "/bank-reconciliation" }
+];
+---
+
+<ToolLanding
+  title="Convert Bank Statement PDF to Excel Free | BankStatementKit"
+  description="Convert a PDF bank statement to Excel online. Extract transaction dates, descriptions and amounts into spreadsheet rows using our free browser-based tool."
+  eyebrow="PDF BANK STATEMENT TO SPREADSHEET"
+  headline="Convert bank statement PDF to Excel"
+  intro="Turn a PDF bank statement into spreadsheet data you can sort, filter, review, and organize. Extract possible transaction rows and download them as an Excel workbook."
+  status="available"
+  features={[
+    "Extract possible transaction dates from text-based PDF statements.",
+    "Identify transaction descriptions and numeric amounts using generic text parsing.",
+    "Preview recognized transaction rows before downloading.",
+    "Export the extracted data into an Excel workbook.",
+    "Use the spreadsheet to organize records and perform further calculations."
+  ]}
+  useCases={[
+    "Bookkeepers preparing transaction data for review.",
+    "Individuals organizing monthly expenses.",
+    "Small businesses working with statement records.",
+    "Accountants who need spreadsheet data for further processing."
+  ]}
+  explanation={[
+    "Bank statements are often distributed as PDF documents. Although convenient for viewing, PDFs are not always easy to sort, filter, or calculate against. Converting statement data to Excel can make these tasks simpler.",
+    "Our current converter reads selectable text from a PDF in your browser and attempts to identify transaction rows. It uses general patterns rather than bank-specific templates, so the results may require correction.",
+    "For reliable financial work, compare the exported rows against the original statement. Scanned PDFs, complex layouts, and multi-column transaction tables may not be extracted correctly."
+  ]}
+  faqs={[
+    {
+      question: "Can I convert a bank statement PDF to Excel for free?",
+      answer: "Yes. Our current browser-based converter can extract possible transaction rows from text-based PDFs and export them to an Excel workbook without an account."
+    },
+    {
+      question: "Does the Excel file contain the original PDF formatting?",
+      answer: "No. The tool exports extracted transaction data as spreadsheet columns. It does not reproduce the original PDF layout or styling."
+    },
+    {
+      question: "Can it convert scanned bank statements?",
+      answer: "This Excel page reads selectable PDF text. For scanned statements, use the separate bank statement OCR tool, then review the recognized rows before exporting."
+    },
+    {
+      question: "Are all bank statement transactions extracted accurately?",
+      answer: "No. Bank layouts differ, and the generic parser may miss or misinterpret rows. Review the results against your original statement before relying on them."
+    }
+  ]}
+  related={related}
+/>

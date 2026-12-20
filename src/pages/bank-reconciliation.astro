@@ -1,0 +1,57 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to Excel", href: "/bank-statement-to-excel" },
+  { label: "Bank statement to CSV", href: "/bank-statement-to-csv" },
+  { label: "Bank statement analyzer", href: "/bank-statement-analyzer" },
+  { label: "Bank statement OCR", href: "/bank-statement-ocr" }
+];
+---
+
+<ToolLanding
+  title="Bank Statement Reconciliation Tool | Transaction Matching"
+  description="Learn about bank statement reconciliation, matching statement transactions with accounting records, and identifying differences for review."
+  eyebrow="ACCOUNTING AND RECORD MATCHING"
+  headline="Bank statement reconciliation tool"
+  intro="Reconciliation helps compare transactions recorded in an accounting system with activity shown on a bank statement. Structured data can make matching and reviewing differences easier."
+  status="available"
+  features={[
+    "Import statement transaction rows and accounting records.",
+    "Match transactions with the same signed amount and dates within three days.",
+    "Identify possible unmatched statement and ledger entries.",
+    "Show statement-only and ledger-only rows for review.",
+    "Summarize matched and unmatched counts."
+  ]}
+  useCases={[
+    "Small business bookkeeping.",
+    "Monthly accounting close procedures.",
+    "Reviewing payment and deposit records.",
+    "Finding differences between ledger and bank activity."
+  ]}
+  explanation={[
+    "Bank reconciliation is the process of comparing a bank statement with an organization's internal accounting records. The goal is to identify differences, confirm matching transactions, and explain outstanding items.",
+    "Matching often requires more than an exact amount comparison. Dates can differ because of processing delays, payments may contain references, and accounting records may combine or split transactions. Automated matching should therefore show its reasoning and allow manual review.",
+    "Upload a PDF statement and a CSV or Excel ledger with date, description, and amount columns. Matching is based on amount and a date window of up to three days; unmatched rows are listed for review. It does not merge or split transactions."
+  ]}
+  faqs={[
+    {
+      question: "What is bank statement reconciliation?",
+      answer: "It compares bank transaction records with internal accounting records to identify matched entries, timing differences, and transactions that need review."
+    },
+    {
+      question: "Can reconciliation automatically match every transaction?",
+      answer: "No. This tool matches only equal amounts within a three-day date window; it does not combine split transactions or compare descriptions. Review all reported matches."
+    },
+    {
+      question: "Can I reconcile a bank statement using Excel?",
+      answer: "Yes. Spreadsheet formulas, filters, and matching logic can help compare extracted statement data with ledger records. The process may require manual review."
+    },
+    {
+      question: "Is the reconciliation tool available on BankStatementKit?",
+      answer: "Yes. Upload a PDF statement and a CSV or Excel ledger. Matching requires the same amount and dates within three days; review unmatched rows manually."
+    }
+  ]}
+  related={related}
+/>

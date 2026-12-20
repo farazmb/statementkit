@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" rx="24" fill="#f7f8fc"/>
+  <rect x="80" y="120" width="1040" height="390" rx="34" fill="#ffffff" stroke="#e5e9f2" stroke-width="3"/>
+  <rect x="80" y="120" width="1040" height="390" rx="34" fill="#5145e5" opacity="0.04"/>
+  <text x="150" y="255" fill="#172033" font-family="Arial, sans-serif" font-size="72" font-weight="700">BankStatementKit</text>
+  <text x="150" y="340" fill="#667085" font-family="Arial, sans-serif" font-size="34">PDF statement extraction and financial exports</text>
+  <rect x="150" y="390" width="260" height="68" rx="12" fill="#5145e5"/>
+  <text x="280" y="435" fill="#ffffff" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700">Browser tool</text>
+</svg>

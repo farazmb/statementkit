@@ -1,0 +1,57 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to Excel", href: "/bank-statement-to-excel" },
+  { label: "Bank statement to CSV", href: "/bank-statement-to-csv" },
+  { label: "Bank reconciliation", href: "/bank-reconciliation" },
+  { label: "Bank statement analyzer", href: "/bank-statement-analyzer" }
+];
+---
+
+<ToolLanding
+  title="Bank Statement to Tally XML Converter | BankStatementKit"
+  description="Prepare bank statement transactions as Tally XML vouchers. Configure ledger names and verify the output in a test company before importing."
+  eyebrow="TALLY ACCOUNTING WORKFLOW"
+  headline="Convert bank statement to Tally XML"
+  intro="Prepare bank transaction data for accounting workflows that use Tally. A reliable XML export needs structured transactions, correct ledger mapping, and compatibility with the target Tally version."
+  status="available"
+  features={[
+    "Extract transaction information from supported PDF layouts.",
+    "Map transaction rows into accounting records.",
+    "Support configurable ledger and account mapping.",
+    "Generate a Tally import envelope with configurable company and ledger names.",
+    "Validate transactions and identify records requiring review."
+  ]}
+  useCases={[
+    "Small businesses using Tally for accounting.",
+    "Accountants preparing bank transaction records.",
+    "Bookkeepers importing historical statement data.",
+    "Financial reconciliation and ledger preparation."
+  ]}
+  explanation={[
+    "Tally is accounting software used by businesses to manage financial records. XML can be used in certain Tally workflows to exchange or import structured data.",
+    "A bank statement contains transaction information, but it does not automatically identify the correct accounting ledger, voucher type, or business category for every entry. These mappings need to be configured and reviewed.",
+    "The export creates receipt/payment vouchers using the company, bank ledger, and offset ledger names you provide. Ledger names must already exist in your Tally company, and you should test the generated import in a backup company before using it in production."
+  ]}
+  faqs={[
+    {
+      question: "Can I convert my PDF statement to Tally XML here now?",
+      answer: "Yes. Upload a statement, provide the Tally company and ledger names, review the transactions, then download the XML for a test import."
+    },
+    {
+      question: "Does XML automatically create correct accounting entries?",
+      answer: "No. Correct entries require suitable transaction classification, ledger mapping, and validation in the target accounting system."
+    },
+    {
+      question: "Will the tool support every Tally version?",
+      answer: "Version compatibility must be tested. XML structures and import behavior may vary depending on the Tally product and workflow."
+    },
+    {
+      question: "Can Excel be used as an intermediate step?",
+      answer: "Yes. Extracted transaction rows can be reviewed and organized in Excel before being mapped into an accounting workflow."
+    }
+  ]}
+  related={related}
+/>

@@ -1,0 +1,157 @@
+---
+interface Props {
+  mode: string;
+}
+
+const { mode } = Astro.props;
+const toolNames: Record<string, string> = {
+  excel: "PDF to Excel",
+  csv: "PDF to CSV",
+  qif: "PDF to QIF",
+  qbo: "PDF to QBO",
+  ofx: "PDF to OFX",
+  tally: "PDF to Tally XML",
+  ocr: "Bank statement OCR",
+  analyzer: "Bank statement analyzer",
+  reconciliation: "Bank reconciliation",
+  all: "Bank statement converter"
+};
+const title = toolNames[mode] ?? toolNames.all;
+---
+
+<div class="converter-card statement-tool" id="statementTool" data-tool-mode={mode}>
+  <div class="converter-header">
+    <h2>{title}</h2>
+    <span class="free-label">PROCESSED IN YOUR BROWSER</span>
+  </div>
+
+  <div
+    class="drop-zone tool-drop-zone"
+    id="statementDropZone"
+    aria-label="Choose a PDF bank statement"
+  >
+    <div class="upload-icon">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 16V4M7 9L12 4L17 9M4 16V20H20V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3>Upload your bank statement PDF</h3>
+    <p>Choose a PDF file or drag and drop it here</p>
+    <label for="statementPdf" class="upload-button">Select PDF statement</label>
+    <input id="statementPdf" class="file-input" type="file" accept="application/pdf,.pdf" />
+    <span id="statementFileName" class="tool-selected-file" aria-live="polite">No PDF selected</span>
+  </div>
+
+  <div class="tool-controls" data-ledger-controls hidden={mode !== "reconciliation"}>
+    <label class="tool-file-picker" for="ledgerFile">
+      <strong>Select your ledger CSV or Excel file</strong>
+      <span>We'll compare its dated transaction amounts with the statement.</span>
+      <span class="upload-button" aria-hidden="true">Select ledger file</span>
+      <span id="ledgerFileName" class="tool-selected-file" aria-live="polite">No ledger selected</span>
+      <input id="ledgerFile" class="file-input" type="file" accept=".csv,.xls,.xlsx,text/csv" />
+    </label>
+  </div>
+
+  <div class="tool-controls tool-qbo-fields" data-qbo-controls hidden={mode !== "qbo"}>
+    <label>
+      Bank ID (optional)
+      <input id="bankId" type="text" autocomplete="off" placeholder="Use your bank's OFX bank ID" />
+    </label>
+    <label>
+      Account ID (optional)
+      <input id="accountId" type="text" autocomplete="off" placeholder="Enter the account identifier" />
+    </label>
+  </div>
+
+  <div class="tool-controls tool-qbo-fields" data-tally-controls hidden={mode !== "tally"}>
+    <label>
+      Tally company name
+      <input id="tallyCompany" type="text" autocomplete="off" placeholder="Company name in Tally" />
+    </label>
+    <label>
+      Bank ledger name
+      <input id="tallyBankLedger" type="text" autocomplete="off" placeholder="For example, Main Bank" />
+    </label>
+    <label>
+      Offset ledger name
+      <input id="tallyOffsetLedger" type="text" autocomplete="off" placeholder="For example, Uncategorized" />
+    </label>
+  </div>
+
+  <div class="tool-button-row">
+    <button id="extractStatement" class="button-primary" type="button" disabled>
+      Extract transactions
+    </button>
+    <button id="runOcr" class="button-secondary" type="button" disabled>
+      Read scanned PDF with OCR
+    </button>
+    <button id="resetStatementTool" class="button-secondary" type="button">
+      Reset
+    </button>
+  </div>
+
+  <p class="tool-privacy-note">
+    Your statement and ledger are read locally. OCR downloads its recognition engine and English language data when started; document pages are not sent to that service.
+  </p>
+
+  <div id="toolStatus" class="converter-status" role="status" aria-live="polite"></div>
+
+  <div class="tool-results" id="toolResults" hidden>
+    <div class="tool-button-row tool-exports" aria-label="Download processed data">
+      <button class="button-secondary" type="button" data-export="csv">Download CSV</button>
+      <button class="button-secondary" type="button" data-export="excel">Download Excel</button>
+      <button class="button-secondary" type="button" data-export="qif" hidden>Download QIF</button>
+      <button class="button-secondary" type="button" data-export="ofx" hidden>Download OFX</button>
+      <button class="button-secondary" type="button" data-export="qbo" hidden>Download QBO</button>
+      <button class="button-secondary" type="button" data-export="tally" hidden>Download Tally XML</button>
+    </div>
+
+    <section class="tool-insights" id="analysisPanel" hidden>
+      <h3>Statement summary</h3>
+      <div class="analysis-summary" id="analysisSummary"></div>
+      <h4>Spending by category</h4>
+      <div class="preview-table-wrap">
+        <table class="preview-table">
+          <thead><tr><th>Category</th><th>Transactions</th><th>Total spent</th></tr></thead>
+          <tbody id="categoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tool-insights" id="reconciliationPanel" hidden>
+      <h3>Reconciliation results</h3>
+      <p id="reconciliationSummary"></p>
+      <div class="preview-table-wrap">
+        <table class="preview-table">
+          <thead><tr><th>Result</th><th>Date</th><th>Description</th><th>Amount</th></tr></thead>
+          <tbody id="reconciliationBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="preview-wrap visible">
+      <div class="preview-heading">
+        <h3>Extracted transactions</h3>
+        <span id="transactionCount">0 rows</span>
+      </div>
+      <div class="preview-table-wrap">
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Withdrawals</th>
+              <th>Deposits</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/statement-tools";
+</script>

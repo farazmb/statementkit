@@ -1,0 +1,195 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = "BankStatementKit — Convert Bank Statements Online",
+  description = "Convert PDF bank statements to Excel and CSV. Extract transactions, organize financial data, and export accounting-ready files with our free online bank statement converter.",
+  canonical
+} = Astro.props;
+
+function normalizeRoutePath(input: string): string {
+  const withoutOrigin = input.replace(/^https?:\/\/[^/]+/i, "");
+  const pathnameOnly = withoutOrigin.split(/[?#]/)[0] || "/";
+  const trimmed = pathnameOnly.replace(/^\/+|\/+$/g, "");
+  return trimmed ? `/${trimmed}/` : "/";
+}
+
+const rawCanonical = canonical ?? Astro.url.pathname;
+const normalizedPath = normalizeRoutePath(rawCanonical);
+const currentCanonical = Astro.site
+  ? new URL(normalizedPath, Astro.site).href
+  : undefined;
+const socialImage = Astro.site
+  ? new URL("/social-preview.svg", Astro.site).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    {currentCanonical && <link rel="canonical" href={currentCanonical} />}
+
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f7f8fc" />
+
+    <meta property="og:type" content="website" />
+    {currentCanonical && <meta property="og:url" content={currentCanonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="BankStatementKit" />
+    {socialImage && <meta property="og:image" content={socialImage} />}
+
+    <meta name="twitter:card" content="summary" />
+    {currentCanonical && <meta name="twitter:url" content={currentCanonical} />}
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a href="/" class="brand" aria-label="BankStatementKit homepage">
+          <span class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 9L12 4L21 9H3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M5 10V18M9 10V18M15 10V18M19 10V18M3 20H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>BankStatement<span class="brand-accent">Kit</span></span>
+        </a>
+
+        <nav class="main-nav" id="mainNavigation" aria-label="Main navigation">
+          <a href="/#converter">Converter</a>
+          <details class="nav-dropdown">
+            <summary>Tools &amp; formats</summary>
+            <div class="nav-menu">
+              <a href="/bank-statement-to-excel/">PDF to Excel</a>
+              <a href="/bank-statement-to-csv/">PDF to CSV</a>
+              <a href="/bank-statement-to-qif/">PDF to QIF</a>
+              <a href="/bank-statement-to-qbo/">PDF to QBO</a>
+              <a href="/bank-statement-to-ofx/">PDF to OFX</a>
+              <a href="/bank-statement-to-tally-xml/">PDF to Tally XML</a>
+              <a href="/bank-statement-ocr/">Statement OCR</a>
+              <a href="/bank-statement-analyzer/">Statement analyzer</a>
+              <a href="/bank-reconciliation/">Bank reconciliation</a>
+            </div>
+          </details>
+          <a href="/#how-it-works">How it works</a>
+        </nav>
+
+        <a href="/#converter" class="nav-cta">Convert statement <span>↗</span></a>
+
+        <button
+          class="mobile-menu"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-controls="mainNavigation"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <span class="brand-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 9L12 4L21 9H3Z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M5 10V18M9 10V18M15 10V18M19 10V18M3 20H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>BankStatement<span class="brand-accent">Kit</span></span>
+          </a>
+          <p>Make your financial documents easier to work with.</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Converters</h3>
+          <a href="/">Bank statement converter</a>
+          <a href="/bank-statement-to-excel/">PDF to Excel</a>
+          <a href="/bank-statement-to-csv/">PDF to CSV</a>
+          <a href="/bank-statement-to-qbo/">PDF to QBO</a>
+          <a href="/bank-statement-to-qif/">PDF to QIF</a>
+          <a href="/bank-statement-to-ofx/">PDF to OFX</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Tools</h3>
+          <a href="/bank-statement-ocr/">Statement OCR</a>
+          <a href="/bank-statement-analyzer/">Statement analyzer</a>
+          <a href="/bank-reconciliation/">Bank reconciliation</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Information</h3>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© {new Date().getFullYear()} BankStatementKit</span>
+        <span>Your documents are processed in your browser in this version.</span>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector(".mobile-menu");
+      const nav = document.querySelector(".main-nav");
+
+      menuButton?.addEventListener("click", () => {
+        const expanded = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!expanded));
+        nav?.classList.toggle("nav-open", !expanded);
+      });
+
+      nav?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          nav.classList.remove("nav-open");
+          menuButton?.setAttribute("aria-expanded", "false");
+          nav?.querySelectorAll("details").forEach((dropdown) => {
+            dropdown.open = false;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

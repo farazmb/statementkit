@@ -1,0 +1,57 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to Excel", href: "/bank-statement-to-excel" },
+  { label: "Bank statement to CSV", href: "/bank-statement-to-csv" },
+  { label: "Bank statement to QIF", href: "/bank-statement-to-qif" },
+  { label: "Bank reconciliation", href: "/bank-reconciliation" }
+];
+---
+
+<ToolLanding
+  title="Convert Bank Statement PDF to QBO | BankStatementKit"
+  description="Learn how to convert bank statement PDFs into QBO transaction files for supported accounting workflows. Explore statement extraction and export options."
+  eyebrow="ACCOUNTING SOFTWARE IMPORT"
+  headline="Convert bank statement PDF to QBO"
+  intro="QBO is a financial data format commonly used for importing transactions into supported accounting applications. A reliable conversion requires accurate transaction extraction and correct account information."
+  status="available"
+  features={[
+    "Extract transaction dates, descriptions, and amounts from supported statements.",
+    "Map deposits and withdrawals to appropriate transaction fields.",
+    "Generate a QBO-style OFX transaction download file.",
+    "Optionally provide the bank and account identifiers required by your importer.",
+    "Review compatibility with the target accounting software before importing."
+  ]}
+  useCases={[
+    "Small business bookkeeping.",
+    "Accountants importing historical transactions.",
+    "Users moving statement data into supported accounting applications.",
+    "Financial record organization and reconciliation."
+  ]}
+  explanation={[
+    "QBO files are commonly associated with financial transaction downloads and accounting imports. Converting a bank statement PDF into QBO requires more than changing the file extension: transaction data must be extracted, mapped, and formatted according to the target application's expectations.",
+    "The browser tool creates a QBO-style OFX file from the rows it extracts. Bank ID and account ID fields can be supplied before export; leave them blank only if the receiving application accepts generic identifiers.",
+    "The export is not certified for every bank or accounting product. Inspect the file and test it with your target software before relying on the import."
+  ]}
+  faqs={[
+    {
+      question: "Can I convert a PDF bank statement to QBO here right now?",
+      answer: "Yes. Upload a statement, review the extracted transactions, optionally enter your bank and account IDs, then download the QBO file."
+    },
+    {
+      question: "What is a QBO file used for?",
+      answer: "QBO is a financial transaction import format used by supported accounting software. Compatibility and import requirements depend on the application."
+    },
+    {
+      question: "Can I simply rename a CSV file to QBO?",
+      answer: "No. Renaming a CSV file does not convert it into a valid QBO file. The target format has its own structure and data requirements."
+    },
+    {
+      question: "Will the QBO download work with every bank or accounting app?",
+      answer: "No. Import requirements vary. The output uses generic account metadata unless you enter IDs, and compatibility should be tested with your target software."
+    }
+  ]}
+  related={related}
+/>

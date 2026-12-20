@@ -1,0 +1,55 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to Excel", href: "/bank-statement-to-excel" },
+  { label: "Bank statement to CSV", href: "/bank-statement-to-csv" },
+  { label: "Bank reconciliation", href: "/bank-reconciliation" },
+  { label: "Bank statement OCR", href: "/bank-statement-ocr" }
+];
+---
+
+<ToolLanding
+  title="Bank Statement Analyzer | Analyze Transactions and Expenses"
+  description="Analyze bank statement transactions, review deposit and withdrawal totals, and see description-based spending categories with this browser-based tool."
+  eyebrow="FINANCIAL DATA ANALYSIS"
+  headline="Bank statement analyzer"
+  intro="Turn transaction records into a clearer picture of income, expenses, recurring payments, and cash flow. Statement analysis starts with accurate transaction extraction and thoughtful categorization."
+  status="available"
+  features={[
+    "Summarize total deposits, withdrawals, and net cash flow.",
+    "Group debits into simple description-based spending categories.",
+    "Review transaction rows and export the underlying data."
+  ]}
+  useCases={[
+    "Personal budgeting and expense tracking.",
+    "Small business cash flow review.",
+    "Bookkeeping and transaction categorization.",
+    "Preparing financial summaries for further review."
+  ]}
+  explanation={[
+    "This analyzer calculates deposits, withdrawals, and net cash flow, then groups spending using simple keyword-based categories. Categories are estimates and can be incorrect when a merchant description is ambiguous.",
+    "The quality of any analysis depends on the quality of the extracted transactions. Missing rows, incorrect amounts, duplicate records, and inconsistent descriptions can distort totals and conclusions.",
+    "Upload a PDF in the analyzer below to view the summary and category totals. You can also download the extracted transactions as CSV or Excel."
+  ]}
+  faqs={[
+    {
+      question: "What does a bank statement analyzer do?",
+      answer: "This tool totals deposits and withdrawals, calculates net cash flow, and groups spending into approximate categories using transaction descriptions."
+    },
+    {
+      question: "Can the analyzer automatically categorize every transaction?",
+      answer: "Transaction descriptions are often ambiguous. Categorization may need rules, merchant recognition, user corrections, and confidence indicators."
+    },
+    {
+      question: "Can bank statement analysis identify fraud?",
+      answer: "It may help flag unusual activity for review, but it cannot reliably determine whether a transaction is fraudulent. Users should contact their financial institution about suspicious transactions."
+    },
+    {
+      question: "Is the BankStatementKit analyzer available now?",
+      answer: "Yes. Upload your statement and review the automatically calculated deposit, withdrawal, net, and category summaries."
+    }
+  ]}
+  related={related}
+/>

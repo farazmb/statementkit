@@ -1,0 +1,57 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to Excel", href: "/bank-statement-to-excel" },
+  { label: "Bank statement to CSV", href: "/bank-statement-to-csv" },
+  { label: "Bank statement to OFX", href: "/bank-statement-to-ofx" },
+  { label: "Bank statement to QBO", href: "/bank-statement-to-qbo" }
+];
+---
+
+<ToolLanding
+  title="Bank Statement to QIF Converter | PDF Transaction Export"
+  description="Convert extracted bank statement transactions to QIF for compatible finance apps. Review dates, descriptions, and signed amounts before importing."
+  eyebrow="FINANCIAL TRANSACTION FORMAT"
+  headline="Convert bank statement PDF to QIF"
+  intro="QIF is a financial data format used by some personal finance and accounting applications. Converting a PDF statement to QIF requires structured transaction data and a compatible output format."
+  status="available"
+  features={[
+    "Extract possible transaction rows from text-based PDF statements.",
+    "Map dates, descriptions, and amounts into financial transaction fields.",
+    "Handle deposits and withdrawals consistently.",
+    "Generate QIF records with valid formatting.",
+    "Review output compatibility with the intended finance application."
+  ]}
+  useCases={[
+    "Personal finance record imports.",
+    "Historical bank transaction migration.",
+    "Financial data organization.",
+    "Compatible accounting and finance software workflows."
+  ]}
+  explanation={[
+    "QIF stands for Quicken Interchange Format. It has historically been used to transfer financial transaction data between certain personal finance and accounting applications.",
+    "A PDF statement is not itself structured financial data. Converting it to QIF involves recognizing individual transactions and translating them into the target format. Ambiguous dates, descriptions, and debit or credit values can cause incorrect imports.",
+    "Upload a text-based statement and download QIF transactions. Dates, descriptions, and signed amounts are inferred from the PDF and should be checked in your finance application before relying on the import."
+  ]}
+  faqs={[
+    {
+      question: "Is PDF to QIF conversion available now?",
+      answer: "Yes. Upload your PDF, review the extracted rows, and select Download QIF. Check compatibility with your finance application."
+    },
+    {
+      question: "What does QIF stand for?",
+      answer: "QIF stands for Quicken Interchange Format, a financial transaction exchange format supported by certain finance applications."
+    },
+    {
+      question: "Can every finance application import QIF?",
+      answer: "No. QIF compatibility varies by application and version. Check the software's import documentation before preparing a file."
+    },
+    {
+      question: "Is QIF the same as QBO or OFX?",
+      answer: "No. QIF, QBO, and OFX have different structures and compatibility requirements. A file intended for one format should not be treated as interchangeable with another."
+    }
+  ]}
+  related={related}
+/>

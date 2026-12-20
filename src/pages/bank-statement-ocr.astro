@@ -1,0 +1,66 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to Excel", href: "/bank-statement-to-excel" },
+  { label: "Bank statement to CSV", href: "/bank-statement-to-csv" },
+  { label: "Bank statement analyzer", href: "/bank-statement-analyzer" },
+  { label: "Bank reconciliation", href: "/bank-reconciliation" }
+];
+---
+
+<ToolLanding
+  title="Bank Statement OCR for Scanned PDFs | CSV & Excel"
+  description="Convert scanned bank statements to CSV or Excel with browser-based OCR. Review recognized transactions across PDF pages before downloading."
+  eyebrow="SCANNED BANK STATEMENT PDF CONVERTER"
+  headline="Convert scanned bank statements to Excel or CSV with OCR"
+  intro="Use bank statement OCR to extract transaction rows from scanned or image-only PDFs and export them to CSV or Excel. Unlike selectable-text PDFs, scanned statements need OCR before transaction data can be read."
+  status="available"
+  features={[
+    "Read selectable PDF text across pages and apply OCR to pages without detected transaction rows.",
+    "Recognize English text in scanned statement pages in your browser.",
+    "Attempt to extract transaction dates, descriptions, and amounts.",
+    "Review extracted rows before downloading CSV or Excel.",
+    "Process PDF files up to 30 MB."
+  ]}
+  useCases={[
+    "Converting image-based bank statement PDFs into spreadsheet rows.",
+    "Extracting transaction data from scanned or mixed text-and-image statements.",
+    "Preparing statement transactions for bookkeeping review.",
+    "Organizing older printed bank statements into digital records."
+  ]}
+  explanation={[
+    "A scanned bank statement is still a PDF, but its pages contain images rather than selectable transaction text. OCR (optical character recognition) reads the printed characters in those page images so the tool can attempt to identify transaction rows.",
+    "To convert a scanned bank statement PDF to Excel or CSV, select the PDF, choose Read scanned PDF with OCR, wait for the pages to be processed, then review and download the extracted rows. The tool reads embedded text first and applies OCR to pages where it did not detect transaction rows.",
+    "OCR runs in your browser using Tesseract.js and English language data. The first run downloads the OCR engine and language data; the statement pages remain in your browser. This tool is designed for English bank-statement transactions, not arbitrary scanned documents.",
+    "Recognition can miss rows or misread dates, descriptions, and amounts, especially on low-resolution, skewed, faint, or complex statements. Check every exported transaction against the original. PDFs are limited to 30 MB."
+  ]}
+  faqs={[
+    {
+      question: "What is a scanned bank statement PDF?",
+      answer: "It is a PDF whose pages are stored as images, such as scans or photos, rather than selectable text. OCR attempts to recognize the printed text in those images."
+    },
+    {
+      question: "How do I convert a scanned bank statement PDF to Excel?",
+      answer: "Upload the PDF, choose Read scanned PDF with OCR, wait for page processing, review the extracted transaction rows, and download the Excel file. Verify the values against the statement."
+    },
+    {
+      question: "Can I convert a scanned bank statement to CSV?",
+      answer: "Yes. After OCR finishes, review the extracted rows and choose Download CSV. The tool attempts to identify transaction data; it does not guarantee every row or amount is correct."
+    },
+    {
+      question: "Does OCR process every page in a multipage statement?",
+      answer: "The tool reads all PDF pages. It applies OCR to pages where it does not detect transaction rows, then combines the recognized rows for review."
+    },
+    {
+      question: "Is OCR accurate enough to use financial data without checking it?",
+      answer: "No. Scan quality, small fonts, skew, compression, and table layout can cause OCR errors. Review dates and amounts against the original statement before using or importing them."
+    },
+    {
+      question: "Can this OCR tool convert any scanned PDF?",
+      answer: "It is designed to extract English-language bank statement transactions from PDFs up to 30 MB. It is not a general-purpose document OCR tool, and unsupported layouts may produce incomplete results."
+    }
+  ]}
+  related={related}
+/>

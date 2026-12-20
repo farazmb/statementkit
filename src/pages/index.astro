@@ -1,0 +1,914 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Bank Statement Converter | PDF to Excel & CSV";
+const description = "Convert bank statement PDFs to Excel or CSV online. Review extracted transactions before downloading; your PDF is processed in your browser.";
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          SIMPLE FINANCIAL DOCUMENT CONVERSION
+        </span>
+
+        <h1>
+          Turn bank statements into
+          <span> usable data.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Convert PDF bank statements into Excel and CSV spreadsheets.
+          Extract transaction details, organize your records, and make
+          financial data easier to work with — without manually copying rows.
+          Scanned pages are checked with OCR automatically when needed.
+        </p>
+
+        <div class="hero-points">
+          <span><b class="check">✓</b> Free to use</span>
+          <span><b class="check">✓</b> No account required</span>
+          <span><b class="check">✓</b> Browser-based processing</span>
+        </div>
+
+        <p class="trust-line">
+          Built for bookkeeping, expense tracking, accounting, and financial analysis.
+        </p>
+      </div>
+
+      <div class="converter-card" id="converter">
+        <div class="converter-header">
+          <h2>Bank statement converter</h2>
+          <span class="free-label">FREE TOOL</span>
+        </div>
+
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload bank statement PDF">
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 16V4M7 9L12 4L17 9M4 16V20H20V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <h3>Upload your bank statement PDF</h3>
+          <p>Choose a PDF file or drag and drop it here</p>
+
+          <button id="pdfPicker" type="button" class="upload-button">Select PDF statement</button>
+
+          <input
+            type="file"
+            id="pdfInput"
+            class="file-input"
+            accept="application/pdf,.pdf"
+          />
+        </div>
+
+        <div class="file-note">
+          PDF only · Text extraction with automatic OCR fallback · Processed in your browser
+        </div>
+
+        <div id="status" class="converter-status" role="status" aria-live="polite"></div>
+
+        <div class="converter-options">
+          <button id="downloadCsv" class="button-secondary" type="button" disabled>
+            Download CSV
+          </button>
+          <button id="downloadExcel" class="button-primary" type="button" disabled>
+            Download Excel
+          </button>
+          <button id="resetConverter" class="button-secondary" type="button">
+            Reset
+          </button>
+        </div>
+
+        <div class="preview-wrap" id="previewWrap">
+          <div class="preview-heading">
+            <h3>Extracted transactions</h3>
+            <span id="transactionCount">0 rows</span>
+          </div>
+
+          <div class="preview-table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Withdrawals ($)</th>
+                  <th>Deposits ($)</th>
+                  <th>Balance ($)</th>
+                </tr>
+              </thead>
+              <tbody id="previewBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">ONE FILE, MORE POSSIBILITIES</span>
+        <h2>A simpler way to work with bank statements</h2>
+        <p>
+          Turn financial documents into structured data you can sort,
+          search, calculate, and use in your everyday workflow.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">▦</div>
+          <h3>Bank statement to Excel</h3>
+          <p>
+            Export extracted transaction rows into a spreadsheet.
+            Sort payments, review expenses, and work with your data in Excel.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">⌘</div>
+          <h3>PDF to CSV conversion</h3>
+          <p>
+            Create a simple CSV file for spreadsheets, databases,
+            bookkeeping workflows, and further financial processing.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">↗</div>
+          <h3>Financial data extraction</h3>
+          <p>
+            Extract transaction information from text-based statements
+            instead of manually entering each line.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">◷</div>
+          <h3>Save time on bookkeeping</h3>
+          <p>
+            Convert statement data into a format that is easier to
+            review and prepare for bookkeeping tasks.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">⌁</div>
+          <h3>Browser-based processing</h3>
+          <p>
+            In this version, your selected PDF is read locally by your
+            browser and is not uploaded to our server.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">✓</div>
+          <h3>Preview before exporting</h3>
+          <p>
+            Review the extracted rows before downloading your CSV or
+            Excel file. Always check the results against your original statement.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="how-it-works">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">THREE SIMPLE STEPS</span>
+        <h2>How to convert a bank statement PDF</h2>
+        <p>
+          Start with a PDF statement and export the extracted transaction data.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-number">1</div>
+          <h3>Upload your PDF</h3>
+          <p>
+            Select a bank statement saved on your device.
+            Text-based and scanned bank statement PDFs are supported.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">2</div>
+          <h3>Extract transactions</h3>
+          <p>
+            The tool reads embedded text and automatically uses OCR for
+            scanned pages when needed to identify possible transactions.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">3</div>
+          <h3>Download your data</h3>
+          <p>
+            Preview the extracted rows and export them as an Excel
+            spreadsheet or CSV file.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">MORE FORMATS</span>
+        <h2>Choose the bank statement format you need</h2>
+        <p>
+          Different workflows need different output formats.
+          Explore our format-specific conversion tools.
+        </p>
+      </div>
+
+      <div class="tool-grid">
+        <a class="tool-link" href="/bank-statement-to-excel/">
+          <span>Bank statement to Excel</span><span>→</span>
+        </a>
+        <a class="tool-link" href="/bank-statement-to-csv/">
+          <span>Bank statement to CSV</span><span>→</span>
+        </a>
+        <a class="tool-link" href="/bank-statement-to-qbo/">
+          <span>Bank statement to QBO</span><span>→</span>
+        </a>
+        <a class="tool-link" href="/bank-statement-to-qif/">
+          <span>Bank statement to QIF</span><span>→</span>
+        </a>
+        <a class="tool-link" href="/bank-statement-to-ofx/">
+          <span>Bank statement to OFX</span><span>→</span>
+        </a>
+        <a class="tool-link" href="/bank-statement-to-tally-xml/">
+          <span>Bank statement to Tally XML</span><span>→</span>
+        </a>
+        <a class="tool-link" href="/bank-statement-ocr/">
+          <span>Bank statement OCR</span><span>→</span>
+        </a>
+        <a class="tool-link" href="/bank-statement-analyzer/">
+          <span>Bank statement analyzer</span><span>→</span>
+        </a>
+        <a class="tool-link" href="/bank-reconciliation/">
+          <span>Bank reconciliation tool</span><span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container content-section">
+      <span class="eyebrow">BANK STATEMENT CONVERSION GUIDE</span>
+      <h2>Why convert a bank statement PDF to Excel?</h2>
+
+      <p>
+        Bank statements are commonly provided as PDF documents. While PDFs
+        are convenient for viewing and storing financial records, they are
+        not always easy to analyze. Reviewing transactions, calculating
+        expenses, preparing bookkeeping records, or comparing monthly
+        activity can become time-consuming when the information is trapped
+        inside a document.
+      </p>
+
+      <p>
+        Converting a bank statement to Excel makes transaction information
+        easier to organize into rows and columns. Once extracted, data can
+        be sorted by date, filtered by description, reviewed for spending
+        patterns, and used in spreadsheet calculations.
+      </p>
+
+      <h3>What information can be extracted?</h3>
+
+      <p>
+        Depending on the layout and quality of the original PDF, a bank
+        statement may contain transaction dates, descriptions, withdrawals,
+        deposits, transaction amounts, and running balances. Different banks
+        use different formats, so extraction results can vary.
+      </p>
+
+      <h3>PDF to Excel or PDF to CSV?</h3>
+
+      <p>
+        Excel is useful when you need a spreadsheet with editable cells,
+        formatting, and formulas. CSV is a lightweight table format that
+        works well for importing transaction data into other applications
+        and processing it with scripts or databases.
+      </p>
+
+      <h3>Can every bank statement PDF be converted?</h3>
+
+      <p>
+        Scanned statements are still PDFs, but their pages contain images
+        instead of selectable text. This converter reads PDF text first and
+        automatically tries browser-based OCR on scanned pages when needed.
+        OCR may misread financial values, and complex tables or bank-specific
+        layouts may still require correction. Always compare the extracted
+        data with your original statement before using it for accounting or
+        financial decisions.
+      </p>
+
+      <h3>Is my bank statement uploaded to a server?</h3>
+
+      <p>
+        This version processes the selected PDF in your browser. The file
+        is not sent to our server by the converter. Avoid using the tool
+        on a shared or compromised device, and close the page after processing
+        sensitive financial documents.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">COMMON QUESTIONS</span>
+        <h2>Bank statement converter FAQ</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Is this bank statement converter free?</summary>
+          <p>
+            Yes. The current converter is free to use and does not require
+            an account to extract data and download supported formats.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I convert a bank statement PDF to Excel?</summary>
+          <p>
+            Yes. Upload a text-based or scanned PDF statement. The converter
+            tries OCR automatically for scanned pages, then lets you review
+            the extracted rows before downloading an Excel workbook.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I convert a bank statement PDF to CSV?</summary>
+          <p>
+            Yes. The converter can export the extracted transaction rows
+            into a CSV file for spreadsheets and other compatible applications.
+          </p>
+        </details>
+
+        <details>
+          <summary>Does it support scanned bank statements?</summary>
+          <p>
+            Yes. The landing-page converter tries OCR automatically when
+            scanned pages do not contain readable transaction text. For the
+            dedicated OCR workflow, visit our
+            <a href="/bank-statement-ocr/">bank statement OCR tool</a>.
+            Review every extracted date and amount.
+          </p>
+        </details>
+
+        <details>
+          <summary>Will the extracted amounts always be accurate?</summary>
+          <p>
+            No automated extraction can guarantee accuracy across every bank
+            statement layout. Review the exported transactions and reconcile
+            them against the original document before relying on them.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I import the output into accounting software?</summary>
+          <p>
+            CSV and Excel can be used in many accounting workflows, but
+            accounting software often requires a specific file format or
+            field mapping. Dedicated QBO, QIF, and OFX exports are available
+            on their format-specific tool pages.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-panel">
+        <h2>Ready to organize your bank statement?</h2>
+        <p>
+          Convert a text-based or scanned PDF into structured transaction
+          data. Preview the results and export them for your workflow.
+        </p>
+        <a href="#converter" class="button-primary">
+          Convert bank statement <span>↑</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { recognizePdfPages } from "../scripts/pdf-ocr";
+    import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+    interface Transaction {
+      Date: string;
+      Description: string;
+      "Withdrawals ($)": number | null;
+      "Deposits ($)": number | null;
+      "Balance ($)": number | null;
+    }
+
+    interface PdfTextItem {
+      str?: string;
+      transform: number[];
+    }
+
+    interface LineGroup {
+      y: number;
+      items: PdfTextItem[];
+    }
+
+    const fileInput = document.querySelector<HTMLInputElement>("#pdfInput")!;
+    const pdfPicker = document.querySelector<HTMLButtonElement>("#pdfPicker")!;
+    const dropZone = document.querySelector<HTMLElement>("#dropZone")!;
+    const statusBox = document.querySelector<HTMLElement>("#status")!;
+    const previewWrap = document.querySelector<HTMLElement>("#previewWrap")!;
+    const previewBody = document.querySelector<HTMLElement>("#previewBody")!;
+    const transactionCount = document.querySelector<HTMLElement>("#transactionCount")!;
+    const csvButton = document.querySelector<HTMLButtonElement>("#downloadCsv")!;
+    const excelButton = document.querySelector<HTMLButtonElement>("#downloadExcel")!;
+    const resetButton = document.querySelector<HTMLButtonElement>("#resetConverter")!;
+
+    let transactions: Transaction[] = [];
+    let sourceName = "bank-statement";
+    let processingRun = 0;
+
+    function setStatus(message: string, type = "") {
+      statusBox.textContent = message;
+      statusBox.className = "converter-status visible " + type;
+    }
+
+    function resetResults() {
+      transactions = [];
+      previewBody.replaceChildren();
+      previewWrap.classList.remove("visible");
+      transactionCount.textContent = "0 rows";
+      csvButton.disabled = true;
+      excelButton.disabled = true;
+    }
+
+    function sanitizeSpreadsheetCell(value: unknown): unknown {
+      if (typeof value !== "string") return value;
+      return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+    }
+
+    function buildSafeRows(rows: Transaction[]): Record<string, unknown>[] {
+      return rows.map((row) => {
+        const safe: Record<string, unknown> = {};
+        for (const [key, value] of Object.entries(row)) {
+          safe[key] = sanitizeSpreadsheetCell(value);
+        }
+        return safe;
+      });
+    }
+
+    function parseAmount(value: string) {
+      let cleaned = value.replace(/[$£€₹,\s]/g, "");
+      if (cleaned.startsWith("(") && cleaned.endsWith(")")) {
+        cleaned = "-" + cleaned.slice(1, -1);
+      }
+      return Number(cleaned);
+    }
+
+    function findDate(text: string) {
+      const patterns = [
+        /\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b/,
+        /\b\d{4}[/-]\d{1,2}[/-]\d{1,2}\b/,
+        /\b\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b/i
+      ];
+
+      for (const pattern of patterns) {
+        const match = text.match(pattern);
+        if (match) return match[0];
+      }
+
+      return null;
+    }
+
+    function extractAmounts(text: string) {
+      const pattern = /(?:[$£€₹]\s*)?-?\(?\d{1,3}(?:,\d{3})*(?:\.\d{2})\)?|(?:[$£€₹]\s*)?-?\(?\d+(?:\.\d{2})\)?/g;
+      const matches = text.match(pattern) || [];
+
+      return matches
+        .map((match) => ({
+          raw: match.trim(),
+          value: parseAmount(match)
+        }))
+        .filter((item) => Number.isFinite(item.value));
+    }
+
+    function groupItemsByLine(items: PdfTextItem[]) {
+      const lines: LineGroup[] = [];
+
+      for (const item of items) {
+        if (!item.str?.trim()) continue;
+
+        const y = Math.round(item.transform[5]);
+        let line = lines.find((entry) => Math.abs(entry.y - y) <= 3);
+
+        if (!line) {
+          line = { y, items: [] };
+          lines.push(line);
+        }
+
+        line.items.push(item);
+      }
+
+      return lines
+        .sort((a, b) => b.y - a.y)
+        .map((line) =>
+          line.items
+            .sort((a, b) => a.transform[4] - b.transform[4])
+            .map((item) => item.str)
+            .join(" ")
+            .replace(/\s+/g, " ")
+            .trim()
+        )
+        .filter(Boolean);
+    }
+
+    function parseTransactionLines(lines: string[]) {
+      const result: Transaction[] = [];
+      let currentDate: string | null = null;
+      let pendingDescription = "";
+      let previousBalance: number | null = null;
+
+      const openingMatch = lines
+        .map((line) => line.match(/opening balance(?: on)?[^\d$]*[$£€₹]?([\d,]+\.\d{2})/i))
+        .find((match) => match);
+      if (openingMatch?.[1]) {
+        previousBalance = parseAmount(openingMatch[1]);
+      }
+
+      for (const line of lines) {
+        const date = findDate(line);
+        if (date) {
+          currentDate = date;
+          pendingDescription = "";
+        }
+
+        if (!currentDate) continue;
+
+        const dateIndex = date ? line.indexOf(date) : -1;
+        let descriptionText = date
+          ? line.slice(dateIndex + date.length).trim()
+          : line.trim();
+
+        const transactionStart = descriptionText.search(
+          /(?:EI CANADA|Overdraft|Monthly fee|Opening Balance|Closing Balance|Contactless|e-Transfer|Visa|Online|ATM|Payroll|Interac|Interest|Transfer)/i
+        );
+        const documentPrefix = descriptionText.match(
+          /^(?:RBPDA|RBC|Royal Bank|P\.O\. Box|Toronto ON|account statement|[0-9]+ of [0-9]+|\*[^*]+\*)/i
+        );
+        if (documentPrefix && transactionStart > 0) {
+          descriptionText = descriptionText.slice(transactionStart).trim();
+        }
+
+        if (/^(RBPDA|[0-9]{4}$|[0-9]+ of [0-9]+|Royal Bank|P\.O\. Box|Toronto ON|account statement|Details of your account)/i.test(descriptionText)) {
+          pendingDescription = "";
+          continue;
+        }
+
+        const lowerLine = descriptionText.toLowerCase();
+        if (
+          !descriptionText ||
+          /^(details of your account|date\s+description|withdrawals|opening balance|summary of|important information|page \d)/i.test(lowerLine)
+        ) {
+          continue;
+        }
+
+        const amounts = extractAmounts(descriptionText);
+        if (!amounts.length) {
+          if (
+            descriptionText.length >= 2 &&
+            !/^(from |royal bank|account statement|rbc|[0-9]+ of \d+)/i.test(descriptionText)
+          ) {
+            pendingDescription = pendingDescription
+              ? `${pendingDescription} ${descriptionText}`
+              : descriptionText;
+          }
+          continue;
+        }
+
+        const isClosingBalance = /^closing balance\b/i.test(descriptionText);
+        for (const amount of amounts) {
+          descriptionText = descriptionText.replace(amount.raw, " ");
+        }
+
+        descriptionText = descriptionText
+          .replace(/^[\s\-:|;]+/, "")
+          .replace(/[|:;]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (/^(opening balance|summary|details|balance)/i.test(descriptionText)) {
+          continue;
+        }
+
+        const combinedDescription = pendingDescription
+          ? `${pendingDescription} ${descriptionText}`
+          : descriptionText;
+        pendingDescription = "";
+
+        let candidate = amounts[0].value;
+        let reportedBalance: number | null = null;
+
+        if (amounts.length >= 2) {
+          candidate = amounts[0].value;
+          reportedBalance = amounts[amounts.length - 1].value;
+        }
+
+        let signedAmount = candidate;
+        const hasExplicitDirection =
+          /\b(transfer to deposit account|online banking transfer|withdrawal|purchase|transit|transfer sent|e-transfer sent|request fulfilled|fee|interest|payment|atm|debit|cheque|visa|autodeposit|deposit|payroll|ei canada|reversal|refund|credit|salary)\b/i.test(
+            combinedDescription
+          );
+        if (
+          reportedBalance !== null &&
+          previousBalance !== null &&
+          !hasExplicitDirection
+        ) {
+          const difference = reportedBalance - previousBalance;
+          if (
+            Math.abs(difference - candidate) < 0.02 ||
+            Math.abs(difference + candidate) < 0.02
+          ) {
+            signedAmount =
+              Math.abs(difference - candidate) < 0.02
+                ? candidate
+                : -candidate;
+          } else {
+            signedAmount = inferTransactionSign(combinedDescription, candidate);
+          }
+          previousBalance = reportedBalance;
+        } else {
+          signedAmount = inferTransactionSign(combinedDescription, candidate);
+          if (reportedBalance !== null) {
+            previousBalance = reportedBalance;
+          }
+        }
+
+        const description = combinedDescription
+          .replace(/[^\p{L}\p{N}.,&'()\/ -]/gu, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (isClosingBalance) {
+          result.push({
+            Date: currentDate,
+            Description: "Closing Balance",
+            "Withdrawals ($)": null,
+            "Deposits ($)": null,
+            "Balance ($)": amounts[amounts.length - 1].value
+          });
+          pendingDescription = "";
+          continue;
+        }
+
+        if (!description || description.length < 2) continue;
+
+        result.push({
+          Date: currentDate,
+          Description: description,
+          "Withdrawals ($)": signedAmount < 0 ? Math.abs(signedAmount) : null,
+          "Deposits ($)": signedAmount >= 0 ? signedAmount : null,
+          "Balance ($)": reportedBalance
+        });
+      }
+
+      return result;
+    }
+
+    function inferTransactionSign(description: string, amount: number) {
+      const text = description.toLowerCase();
+
+      if (/\btransfer to deposit account\b/.test(text)) {
+        return -Math.abs(amount);
+      }
+
+      if (
+        /\b(autodeposit|payroll|ei canada|reversal|correction|refund|cash back|credit|salary|interest paid)\b/.test(text)
+      ) {
+        return Math.abs(amount);
+      }
+
+      if (/\bdeposit\b/.test(text)) {
+        return Math.abs(amount);
+      }
+
+      if (/\bonline banking transfer\b/.test(text)) {
+        return Math.abs(amount);
+      }
+
+      if (
+        /\b(withdrawal|purchase|transit|transfer sent|e-transfer sent|request fulfilled|fee|interest|payment|atm|debit|cheque|visa)\b/.test(text)
+      ) {
+        return -Math.abs(amount);
+      }
+
+      return -Math.abs(amount);
+    }
+
+    function renderPreview(rows: Transaction[]) {
+      previewBody.replaceChildren();
+
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+
+        [
+          row.Date,
+          row.Description,
+          row["Withdrawals ($)"],
+          row["Deposits ($)"],
+          row["Balance ($)"]
+        ].forEach((value, index) => {
+          const td = document.createElement("td");
+          td.textContent =
+            typeof value === "number" ? value.toFixed(2) : value ?? "";
+          if (index >= 2) td.className = "amount";
+          tr.appendChild(td);
+        });
+
+        previewBody.appendChild(tr);
+      });
+
+      transactionCount.textContent = `${rows.length} extracted rows`;
+      previewWrap.classList.add("visible");
+    }
+
+    async function processPdf(file: File) {
+      resetResults();
+      const run = ++processingRun;
+
+      if (
+        !file ||
+        (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name))
+      ) {
+        setStatus("Please select a valid PDF bank statement.", "error");
+        return;
+      }
+
+      if (file.size > 30 * 1024 * 1024) {
+        setStatus("This file is larger than 30 MB. Please select a smaller PDF.", "error");
+        return;
+      }
+
+      sourceName = file.name.replace(/\.pdf$/i, "").replace(/[^\w-]+/g, "-");
+
+      setStatus("Opening PDF…");
+
+      try {
+        const data = await file.arrayBuffer();
+        const pdfjsLib = await import("pdfjs-dist");
+        pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
+
+        const pdf = await pdfjsLib.getDocument({
+          data: new Uint8Array(data)
+        }).promise;
+
+        const pageLines: string[][] = [];
+
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+          if (run !== processingRun) return;
+          setStatus(`Reading PDF page ${pageNumber} of ${pdf.numPages}…`);
+          const page = await pdf.getPage(pageNumber);
+          const content = await page.getTextContent();
+          pageLines.push(groupItemsByLine(content.items as PdfTextItem[]));
+        }
+
+        transactions = parseTransactionLines(pageLines.flat());
+        const pagesWithoutText = pageLines
+          .map((lines, index) => (lines.length ? null : index + 1))
+          .filter((pageNumber): pageNumber is number => pageNumber !== null);
+        const pagesToOcr = transactions.length
+          ? pagesWithoutText
+          : pageLines.map((_, index) => index + 1);
+
+        if (pagesToOcr.length) {
+          setStatus(
+            transactions.length
+              ? `Scanned pages detected. Reading ${pagesToOcr.length} page(s) with OCR automatically…`
+              : "No transaction rows found in selectable text. Trying OCR automatically…"
+          );
+          const recognizedPages = await recognizePdfPages(
+            pdf,
+            pagesToOcr,
+            setStatus
+          );
+          if (run !== processingRun) return;
+          for (const [pageNumber, lines] of recognizedPages) {
+            pageLines[pageNumber - 1] = lines;
+          }
+          transactions = parseTransactionLines(pageLines.flat());
+        }
+
+        if (!transactions.length) {
+          setStatus(
+            `No transaction rows were found across ${pdf.numPages} pages, including after automatic OCR. The scan may be low-quality or use an unsupported layout.`,
+            "error"
+          );
+          return;
+        }
+
+        renderPreview(transactions);
+
+        csvButton.disabled = false;
+        excelButton.disabled = false;
+
+        setStatus(
+          `Read all ${pdf.numPages} pages${pagesToOcr.length ? ` and used OCR on ${pagesToOcr.length} page(s)` : ""}; found ${transactions.length} possible transaction rows. Review the results carefully before using them.`,
+          "success"
+        );
+      } catch (error) {
+        if (run !== processingRun) return;
+        console.error(error);
+        setStatus(
+          "Could not read this PDF. It may be password-protected, damaged, or unsupported.",
+          "error"
+        );
+      }
+    }
+
+    fileInput.addEventListener("change", (event: Event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.files?.[0]) processPdf(input.files[0]);
+    });
+
+    dropZone.addEventListener("dragover", (event: DragEvent) => {
+      event.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("dragover");
+    });
+
+    dropZone.addEventListener("keydown", (event: KeyboardEvent) => {
+      if (event.target === dropZone && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    dropZone.addEventListener("drop", (event: DragEvent) => {
+      event.preventDefault();
+      dropZone.classList.remove("dragover");
+
+      const file = event.dataTransfer?.files[0];
+      if (file) processPdf(file);
+    });
+
+    csvButton.addEventListener("click", () => {
+      if (!transactions.length) return;
+
+      void (async () => {
+        const XLSX = await import("xlsx");
+        const safeRows = buildSafeRows(transactions);
+        const worksheet = XLSX.utils.json_to_sheet(safeRows);
+        const csv = XLSX.utils.sheet_to_csv(worksheet);
+
+        const blob = new Blob([csv], {
+          type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = `${sourceName}-transactions.csv`;
+        link.click();
+
+        URL.revokeObjectURL(url);
+      })();
+    });
+
+    excelButton.addEventListener("click", () => {
+      if (!transactions.length) return;
+      void (async () => {
+        const XLSX = await import("xlsx");
+        const safeRows = buildSafeRows(transactions);
+        const worksheet = XLSX.utils.json_to_sheet(safeRows);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Transactions");
+        XLSX.writeFile(workbook, `${sourceName}-transactions.xlsx`);
+      })();
+    });
+
+    pdfPicker.addEventListener("click", () => fileInput.click());
+
+    resetButton.addEventListener("click", () => {
+      processingRun++;
+      resetResults();
+      fileInput.value = "";
+      sourceName = "bank-statement";
+      statusBox.textContent = "";
+      statusBox.className = "converter-status";
+    });
+  </script>
+</BaseLayout>

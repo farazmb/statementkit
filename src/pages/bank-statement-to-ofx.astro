@@ -1,0 +1,57 @@
+
+---
+import ToolLanding from "../components/ToolLanding.astro";
+
+const related = [
+  { label: "Bank statement to Excel", href: "/bank-statement-to-excel" },
+  { label: "Bank statement to CSV", href: "/bank-statement-to-csv" },
+  { label: "Bank statement to QBO", href: "/bank-statement-to-qbo" },
+  { label: "Bank reconciliation", href: "/bank-reconciliation" }
+];
+---
+
+<ToolLanding
+  title="Convert Bank Statement PDF to OFX | BankStatementKit"
+  description="Learn about converting PDF bank statements into OFX financial transaction files for compatible accounting and personal finance software."
+  eyebrow="OPEN FINANCIAL EXCHANGE"
+  headline="Convert bank statement PDF to OFX"
+  intro="OFX is a financial data format used to exchange account and transaction information between financial institutions and supported finance applications."
+  status="available"
+  features={[
+    "Extract possible transaction dates and descriptions.",
+    "Identify transaction amounts and debit or credit direction.",
+    "Map recognized rows into OFX transaction records.",
+    "Provide required account and statement metadata.",
+    "Validate the output against compatible applications."
+  ]}
+  useCases={[
+    "Accounting software transaction imports.",
+    "Personal financial record migration.",
+    "Bank transaction reconciliation.",
+    "Structured financial data exchange."
+  ]}
+  explanation={[
+    "OFX stands for Open Financial Exchange. It is designed for exchanging financial information, including account and transaction data, between supported systems.",
+    "Converting PDF statements to OFX requires reliable transaction extraction and correct mapping of dates, amounts, identifiers, and transaction types. Merely changing a PDF or CSV file extension will not create a valid OFX document.",
+    "Upload a PDF and download an OFX transaction file. The generic account identifiers may need to be replaced or configured for your destination application."
+  ]}
+  faqs={[
+    {
+      question: "Can I download an OFX file from this tool now?",
+      answer: "Yes. Upload a statement, review the extracted rows, and select Download OFX. Confirm the receiving application accepts the generic account metadata."
+    },
+    {
+      question: "What is OFX used for?",
+      answer: "OFX is a financial data exchange format used by supported banking, accounting, and personal finance applications."
+    },
+    {
+      question: "Will OFX import work in every accounting application?",
+      answer: "No. Support and required fields differ between applications. Validate compatibility with the software you intend to use."
+    },
+    {
+      question: "Can a PDF statement be converted without checking the data?",
+      answer: "Automated extraction may miss or misinterpret rows. Financial transaction data should be reviewed against the source statement before importing."
+    }
+  ]}
+  related={related}
+/>
